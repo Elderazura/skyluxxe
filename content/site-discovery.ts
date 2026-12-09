@@ -2,7 +2,7 @@ import { brand } from "@/content/brand";
 import { services } from "@/content/services";
 
 /** Canonical production URL — used for sitemap, schema, and llms.txt. */
-export const SITE_URL = "https://skyluxxe.ae";
+export const SITE_URL = "https://www.skyluxxeconcierge.com";
 
 export const siteSummary =
   "Abu Dhabi-based ultra-luxury travel concierge for private aviation, yacht charter, VIP airport assistance, luxury stays, prestige events, executive protection travel, and bespoke itineraries worldwide.";
@@ -50,7 +50,7 @@ export const publicRoutes = [
   {
     path: "/cookies",
     title: "Cookie Policy",
-    description: "Cookie and similar technology notice for skyluxxe.ae.",
+    description: "Cookie and similar technology notice for skyluxxeconcierge.com.",
   },
 ] as const;
 

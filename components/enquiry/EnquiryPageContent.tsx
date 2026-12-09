@@ -136,6 +136,7 @@ export function EnquiryPageContent() {
       }
 
       setSubmitted(true);
+      window.gtag?.("event", "generate_lead", { form: "enquiry" });
       form.reset();
       turnstileRef.current?.reset();
     } catch {

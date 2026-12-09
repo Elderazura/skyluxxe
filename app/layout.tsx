@@ -5,6 +5,7 @@ import { Footer } from "@/components/ui/Footer";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { Preloader, PRELOADER_BOOT_SCRIPT } from "@/components/ui/Preloader";
+import { Analytics } from "@/components/ui/Analytics";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { SITE_URL, siteSummary } from "@/content/site-discovery";
@@ -174,6 +175,7 @@ export default function RootLayout({
           <Footer />
           <MobileActionBar />
           <CookieConsent />
+          <Analytics />
         </SmoothScroll>
       </body>
     </html>

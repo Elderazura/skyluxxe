@@ -84,7 +84,7 @@ export const cookiePolicy = {
     {
       heading: "Overview",
       body:
-        "We use a minimal set of cookies and similar technologies to operate the site, remember that you have seen this notice, and protect the enquiry form from abuse. We do not use analytics or advertising cookies.",
+        "We use a minimal set of cookies and similar technologies to operate the site, remember that you have seen this notice, and protect the enquiry form from abuse. Analytics cookies are used only if you accept them. We do not use advertising cookies.",
     },
     {
       heading: "Essential storage",
@@ -94,7 +94,7 @@ export const cookiePolicy = {
     {
       heading: "Analytics",
       body:
-        "We do not currently use analytics. If that changes, we will update this policy and ask for your consent before any non-essential cookie is set.",
+        "With your consent we use Google Analytics, which sets the optional cookies _ga and _ga_* (about 13 months) to help us understand aggregate traffic. They are not set unless you choose Accept all in the cookie banner. You may also control non-essential cookies through your browser settings.",
     },
     {
       heading: "Third parties",

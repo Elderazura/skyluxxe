@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/cookies",
   title: "Cookie Policy",
   description:
-    "How Skyluxxe uses cookies and similar technologies on skyluxxe.ae.",
+    "How Skyluxxe uses cookies and similar technologies on skyluxxeconcierge.com.",
 });
 
 export default function CookiesPage() {

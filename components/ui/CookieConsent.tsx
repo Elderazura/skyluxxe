@@ -17,7 +17,9 @@ const subscribeNever = () => () => {};
 
 function readAcknowledged(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) !== null;
+    // Entries saved before analytics existed carry no choice: ask again.
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    return typeof stored?.analytics === "boolean";
   } catch {
     // Storage blocked: show the notice, it just will not be remembered.
     return false;
@@ -53,15 +55,16 @@ export function CookieConsent() {
     };
   }, [visible]);
 
-  const accept = () => {
+  const choose = (analytics: boolean) => {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ essential: true, acknowledgedAt: new Date().toISOString() }),
+        JSON.stringify({ essential: true, analytics, acknowledgedAt: new Date().toISOString() }),
       );
     } catch {
       /* ignore */
     }
+    window.dispatchEvent(new CustomEvent("skyluxxe:consent", { detail: { analytics } }));
     setDismissed(true);
   };
 
@@ -88,8 +91,8 @@ export function CookieConsent() {
             Cookies &amp; privacy
           </p>
           <p className="font-[family-name:var(--font-body)] text-[13px] font-light leading-relaxed text-off-white/85 md:mt-2 md:text-sm">
-            This site uses only essential cookies and storage — no analytics or advertising. See
-            our{" "}
+            We use essential cookies to run the site and, only if you accept, Google Analytics to
+            understand how it is used. No advertising cookies. See our{" "}
             <Link href="/cookies" className="text-[#DFA293] underline-offset-4 hover:underline">
               Cookie Policy
             </Link>{" "}
@@ -100,13 +103,20 @@ export function CookieConsent() {
             .
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
-            onClick={accept}
-            className="inline-flex min-h-[44px] w-full items-center justify-center border border-[#DFA293] px-6 font-[family-name:var(--font-body)] text-xs uppercase tracking-[0.14em] text-off-white transition-colors hover:bg-[#DFA293] hover:text-[#0D1B2A] md:w-auto"
+            onClick={() => choose(false)}
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center px-4 font-[family-name:var(--font-body)] text-xs uppercase tracking-[0.14em] text-muted-blue transition-colors hover:text-off-white md:flex-none"
           >
-            Understood
+            Essential only
+          </button>
+          <button
+            type="button"
+            onClick={() => choose(true)}
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center border border-[#DFA293] px-6 font-[family-name:var(--font-body)] text-xs uppercase tracking-[0.14em] text-off-white transition-colors hover:bg-[#DFA293] hover:text-[#0D1B2A] md:flex-none"
+          >
+            Accept all
           </button>
         </div>
       </div>
